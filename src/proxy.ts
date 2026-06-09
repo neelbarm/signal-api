@@ -9,6 +9,10 @@ const isPublicRoute = createRouteMatcher([
   "/api/email/track(.*)",
   "/api/email/cleanup(.*)",
   "/api/tracking/(.*)",
+  // External API + MCP surface — authenticated by API key (see
+  // src/lib/api/auth.ts), not Clerk sessions.
+  "/api/v1/(.*)",
+  "/api/mcp(.*)",
 ]);
 
 const hasClerkConfig = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
